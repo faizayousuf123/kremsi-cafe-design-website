@@ -589,6 +589,20 @@ section.mom{padding-block:20px 30px}
 /* small phones */
 @media(max-width:430px){.nav{gap:8px;padding:8px 8px 8px 12px}.brand{font-size:1.15rem;gap:8px}.logo{width:32px;height:32px;font-size:1.1rem;border-radius:10px}.askbtn{margin-left:auto;padding:8px 12px;font-size:.85rem;gap:6px}.askbtn+.cartbtn{margin-left:6px}.cartbtn{padding:9px 14px;font-size:.88rem;gap:6px}.pgbar .askbtn{padding:8px 12px}}
 @media(max-width:340px){.brand .wm{display:none}}
+
+/* mobile compaction */
+@media(max-width:700px){.stage{height:clamp(210px,68vw,300px)}.orbit img{top:46%}.hfloor{top:62%}.hero h1{margin-bottom:0}}
+@media(max-width:520px){
+.cats{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:12px}
+.ct.big{grid-column:1/3;min-height:380px}
+.ct{min-height:210px;padding:14px;border-radius:22px}
+.ct.sm{justify-content:flex-start;min-height:0}
+.ct.sm .ph{position:relative;right:auto;top:auto;width:auto;max-width:70%;height:84px;margin:0 auto 8px;object-fit:contain}
+.ct.sm .ph.arch{width:62px;max-width:none;height:84px;object-fit:cover;border-width:2px}
+.ct.sm p{max-width:100%;font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ct h3{font-size:1.3rem}
+.ct .go{font-size:.78rem;padding:7px 11px}
+}
 </style>
 </head>
 <body>
@@ -602,7 +616,7 @@ section.mom{padding-block:20px 30px}
         <li><a href="#how">Delivery</a></li>
         <li><a href="#visit">Visit</a></li>
       </ul>
-      <button class="askbtn" id="askBtn" type="button" aria-label="Ask Kremsi assistant"><i></i>Ask</button><button class="cartbtn" id="openCart" type="button" aria-label="Open cart">Cart <span class="badge" id="count">0</span></button>
+      <button class="askbtn" id="askBtn" type="button" aria-label="Open Kremsi assistant"><i></i>Assistant</button><button class="cartbtn" id="openCart" type="button" aria-label="Open cart">Cart <span class="badge" id="count">0</span></button>
     </nav>
   </div>
 </header>
@@ -702,7 +716,7 @@ section.mom{padding-block:20px 30px}
 
 
 <div class="page" id="page" hidden role="dialog" aria-modal="true" aria-label="Kremsi menu page">
-  <div class="pgbar"><button class="back" id="pgBack" type="button">&larr; Back</button><span class="pgcrumb" id="pgCrumb"></span><button class="askbtn" id="askBtn2" type="button" aria-label="Ask Kremsi assistant"><i></i>Ask</button><button class="cartbtn" id="pgCart" type="button" aria-label="Open cart">Cart <span class="badge" id="count2">0</span></button></div>
+  <div class="pgbar"><button class="back" id="pgBack" type="button">&larr; Back</button><span class="pgcrumb" id="pgCrumb"></span><button class="askbtn" id="askBtn2" type="button" aria-label="Open Kremsi assistant"><i></i>Assistant</button><button class="cartbtn" id="pgCart" type="button" aria-label="Open cart">Cart <span class="badge" id="count2">0</span></button></div>
   <div class="pgin" id="pgIn"></div>
 </div>
 <div class="veil" id="veil"></div>
