@@ -1329,7 +1329,7 @@ d.getElementById("bgClose").addEventListener("click",function(){gr.hidden=true})
 d.getElementById("bform").addEventListener("submit",function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value="";run(t)});
 [gr,d.getElementById("bq")].forEach(function(c){c.addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(!b)return;var q=b.getAttribute("data-q");if(c===gr)openBot(q);else run(q)})});
 d.addEventListener("keydown",function(e){if(e.key==="Escape"){closeBot();gr.hidden=true}});
-setTimeout(function(){if(bot.classList.contains("on"))return;gr.hidden=false;spoken=true;speak(GREET);setTimeout(function(){gr.hidden=true},22000)},800);
+setTimeout(function(){if(bot.classList.contains("on"))return;gr.hidden=false;spoken=true;speak(GREET);setTimeout(function(){gr.hidden=true},60000)},800);
 var vb=d.getElementById("bvoice");vb.addEventListener("click",function(){voiceOn=!voiceOn;vb.setAttribute("aria-pressed",voiceOn?"true":"false");vb.setAttribute("aria-label",voiceOn?"Voice replies on":"Voice replies off");if(!voiceOn&&synth)synth.cancel();else speak("Voice is on.")});
 var GREET="Welcome to Kremsi Pakistan! How can I help you?",spoken=false;
 d.getElementById("bhear").addEventListener("click",function(e){e.stopPropagation();spoken=true;voiceOn=true;speak(GREET)});
