@@ -1322,6 +1322,13 @@ function reply(raw){var q=norm(raw),segs=q.split(/\s*(?:\band\b|\baur\b|\bor\b|\
  if(!q)return;
  if(has(q,/^(hi|hello|hey|salam|salaam|assalam|assalamualaikum|aoa|helo)\b/)&&q.split(" ").length<4){say("Welcome to Kremsi Pakistan! What would you like today?");return}
  if(has(q,/clear (my )?cart|empty (my )?cart|cart khali|cart clear/)){for(var k in cart)delete cart[k];try{localStorage.setItem("kremsi-cart","{}")}catch(e){}drawCart();say("Done, your cart is empty.");return}
+ var cw=has(q,/\bcakes?\b/)?"cakes":has(q,/\bbrownies?\b|\bbrowni\b/)?"brownies":has(q,/\bcookies?\b|\btins?\b/)?"cookies":has(q,/\bdonuts?\b|\bdoughnuts?\b/)?"donuts":has(q,/\bdrinks?\b|\blemonade\b/)?"drinks":null;
+ if(cw&&!has(q,/\b(add|remove|delete|hata|hatao|daal|dal|chahiye|chahiya|chahiyen|lena|lelo|buy|order|price|prices|how much|kitne|kitna)\b/)&&!/\d/.test(q)){
+  var list=PRODUCTS.filter(function(p){return p.c.toLowerCase()===cw}),cn=catById(cw).n.toLowerCase();
+  var PICK={cakes:["p3","Creamy hazelnut Nutella cake."],brownies:["p22","Fudgy brownie with a Pistachio Kunafa twist."],cookies:["p1","The Viral Cookie Tin, marked Trending on our menu."],donuts:["p6","A mini brioche donut with Pistachio Kunafa."],drinks:["p25","Cloudy Lemonade, cold and refreshing."]};
+  if(has(q,/favou?rite|trending|popular|best|top|most|recommend|suggest|pick|one|any|surprise|try|kya lun|kya loon|sabse|behtareen|mashhoor/)){var pk=byId(PICK[cw][0]);say("My pick from our "+cn+": "+pk.n+". "+PICK[cw][1]);cards([pk]);var oth=list.filter(function(p){return p!==pk}).slice(0,2);if(oth.length)acts([{t:"Show more "+cn,fn:function(){run("Show "+cn)}}]);return}
+  if(has(q,/name|names|list|which|what|kon|kaun|konsa|konsi|konse|kaunsi|kitne|types|kinds|flavou?rs|varieties|options|available|have|hain|show|all/)){say("We have "+list.length+" "+(list.length===1?cn.replace(/s$/,""):cn)+": "+list.map(function(p){return p.n}).join(", ")+".");cards(list.slice(0,5));if(list.length>5)acts([{t:"See all "+list.length+" "+cn,fn:function(){closeBot();location.hash="c-"+cw}}]);return}
+ }
  var addV=has(q,/\b(add|daal|dal|chahiye|chahiya|chahiyen|want|lena|lelo|le lo|le do|dedo|de do|mangwa|get me|take|buy|order)\b/),priceV=has(q,/\b(price|prices|kitne|kitna|kitni|rate|cost|how much|qeemat|kimat)\b/),remV=has(q,/\b(remove|hata|hatao|delete|nikal)\b/);
  var found=[];segs.forEach(function(s){var b=find(s);if(b.length)found.push({b:b,q:qtyOf(s)})});
  if(found.length&&!(has(q,/^(checkout|my cart|cart|show cart|order on whatsapp)$/))){
