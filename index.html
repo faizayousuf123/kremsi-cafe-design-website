@@ -159,7 +159,7 @@ section{padding-block:72px}
 @media (max-width:600px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
   .tilt{padding:10px 10px 14px;gap:10px}
-  .tilt h3{font-size:1rem}.d{display:none}
+  .tilt h3{font-size:1rem}.d{font-size:.8rem;-webkit-line-clamp:2}
   .add{padding:8px 12px;font-size:.78rem}
   .buy{gap:8px}
 }
@@ -588,7 +588,6 @@ section.mom{padding-block:20px 30px}
 
 /* small phones */
 @media(max-width:430px){.nav{gap:8px;padding:8px 8px 8px 12px}.brand{font-size:1.15rem;gap:8px}.logo{width:32px;height:32px;font-size:1.1rem;border-radius:10px}.askbtn{margin-left:auto;padding:8px 12px;font-size:.85rem;gap:6px}.askbtn+.cartbtn{margin-left:6px}.cartbtn{padding:9px 14px;font-size:.88rem;gap:6px}.pgbar .askbtn{padding:8px 12px}}
-@media(max-width:340px){.brand .wm{display:none}}
 
 /* mobile compaction */
 @media(max-width:700px){.stage{height:clamp(210px,68vw,300px)}.orbit img{top:46%}.hfloor{top:62%}.hero h1{margin-bottom:0}}
@@ -604,7 +603,33 @@ section.mom{padding-block:20px 30px}
 .ct .go{font-size:.78rem;padding:7px 11px}
 }
 
-@media(max-width:430px){.pgbar{gap:6px;padding:8px 8px 8px 10px}.pgbar .back{padding:8px 10px;font-size:.85rem}.pgcrumb{display:none}.pgbar .askbtn{margin-left:auto}}
+@media(max-width:430px){.pgbar{gap:6px;padding:8px 8px 8px 10px}.pgbar .back{padding:8px 10px;font-size:.85rem}.pgcrumb{font-size:.9rem}.pgbar .askbtn{margin-left:auto}}
+
+/* hamburger + dropdown menu (phones and tablets) */
+.ai{display:none}
+.hamb{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,210,31,.45);background:rgba(255,210,31,.08);cursor:pointer;position:relative;padding:0}
+.hamb span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#ffd21f;transition:transform .3s,opacity .2s,top .3s}
+.hamb span:nth-child(1){top:15px}.hamb span:nth-child(2){top:21px}.hamb span:nth-child(3){top:27px}
+.hamb[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.hamb[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamb[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.top .wrap{position:relative}
+.mnav{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 8px);z-index:60;padding:8px;border-radius:26px;border:1px solid rgba(255,210,31,.3);background:linear-gradient(180deg,#1c1109,#120a05);box-shadow:0 30px 80px -20px rgba(0,0,0,.95);animation:mdrop .3s cubic-bezier(.2,.9,.25,1.05)}
+.mnav[hidden]{display:none}
+@keyframes mdrop{from{opacity:0;transform:translateY(-10px)}}
+.mnav a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:18px;text-decoration:none;color:var(--fg)}
+.mnav a+a{border-top:1px solid rgba(255,210,31,.12)}
+.mnav a b{font-family:var(--display);font-size:1.15rem}
+.mnav a small{color:var(--muted);font-size:.82rem}
+.mnav a:active,.mnav a:hover{background:rgba(255,210,31,.1)}
+.mrow{display:flex;gap:8px;padding:10px 8px 4px}
+.mrow button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid rgba(255,210,31,.4);border-radius:999px;padding:12px;font:700 .95rem var(--body);background:rgba(255,210,31,.08);color:var(--fg)}
+.mrow button:last-child{background:var(--grad);color:#1a0b14;border-color:transparent}
+.mrow i{width:8px;height:8px;border-radius:50%;background:#ffd21f;box-shadow:0 0 10px #ffd21f}
+@media(max-width:860px){.hamb{display:block;margin-left:2px}.nav .cartbtn{margin-left:0}.nav .askbtn{margin-left:auto}.nav .askbtn+.cartbtn{margin-left:8px}}
+@media(min-width:861px){.mnav{display:none!important}}
+@media(max-width:430px){.top{margin-top:6px;top:calc(env(safe-area-inset-top,0px) + 6px)}.nav{padding:6px 6px 6px 10px;gap:6px}.brand{font-size:1.1rem;gap:7px}.logo{width:30px;height:30px;font-size:1.05rem;border-radius:9px}.hamb{width:40px;height:40px}.hamb span{left:11px;right:11px}.hamb span:nth-child(1){top:13px}.hamb span:nth-child(2){top:19px}.hamb span:nth-child(3){top:25px}.hamb[aria-expanded="true"] span:nth-child(1),.hamb[aria-expanded="true"] span:nth-child(3){top:19px}.cartbtn{padding:8px 12px}}
+@media(max-width:400px){.askbtn .al,.askbtn i{display:none}.askbtn .ai{display:block}.askbtn{padding:0;width:40px;height:40px;justify-content:center}.nav .askbtn+.cartbtn{margin-left:6px}.pgbar .askbtn{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -618,8 +643,16 @@ section.mom{padding-block:20px 30px}
         <li><a href="#how">Delivery</a></li>
         <li><a href="#visit">Visit</a></li>
       </ul>
-      <button class="askbtn" id="askBtn" type="button" aria-label="Open Kremsi assistant"><i></i>Assistant</button><button class="cartbtn" id="openCart" type="button" aria-label="Open cart">Cart <span class="badge" id="count">0</span></button>
+      <button class="askbtn" id="askBtn" type="button" aria-label="Open Kremsi assistant"><i></i><svg class="ai" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="al">Assistant</span></button><button class="cartbtn" id="openCart" type="button" aria-label="Open cart">Cart <span class="badge" id="count">0</span></button>
+      <button class="hamb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </nav>
+    <div class="mnav" id="mnav" hidden>
+      <a href="#menu"><b>Menu</b><small>Cakes, donuts, cookies, brownies, drinks</small></a>
+      <a href="#gifts"><b>Gifts</b><small>Gift boxes</small></a>
+      <a href="#how"><b>Delivery</b><small>Delivered to your door in Karachi</small></a>
+      <a href="#visit"><b>Visit</b><small>DHA Phase 7, Karachi</small></a>
+      <div class="mrow"><button type="button" id="mAsk"><i></i>Assistant</button><button type="button" id="mCart">Cart <span class="badge" id="mcount">0</span></button></div>
+    </div>
   </div>
 </header>
 
@@ -718,7 +751,7 @@ section.mom{padding-block:20px 30px}
 
 
 <div class="page" id="page" hidden role="dialog" aria-modal="true" aria-label="Kremsi menu page">
-  <div class="pgbar"><button class="back" id="pgBack" type="button">&larr; Back</button><span class="pgcrumb" id="pgCrumb"></span><button class="askbtn" id="askBtn2" type="button" aria-label="Open Kremsi assistant"><i></i>Assistant</button><button class="cartbtn" id="pgCart" type="button" aria-label="Open cart">Cart <span class="badge" id="count2">0</span></button></div>
+  <div class="pgbar"><button class="back" id="pgBack" type="button">&larr; Back</button><span class="pgcrumb" id="pgCrumb"></span><button class="askbtn" id="askBtn2" type="button" aria-label="Open Kremsi assistant"><i></i><svg class="ai" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="al">Assistant</span></button><button class="cartbtn" id="pgCart" type="button" aria-label="Open cart">Cart <span class="badge" id="count2">0</span></button></div>
   <div class="pgin" id="pgIn"></div>
 </div>
 <div class="veil" id="veil"></div>
@@ -1344,6 +1377,20 @@ if(SR){mic.hidden=false;var rec=null,on=false;mic.addEventListener("click",funct
  rec.onresult=function(e){var t=e.results[0][0].transcript;run(t)};rec.start()}catch(err){say("Voice input isn't available in this browser. Please type your question.",true)}})}
 window.__kbot={reply:reply};
 }catch(err){console&&console.warn("assistant",err)}})();
+
+/* hamburger menu */
+(function(){try{
+var d=document,btn=d.getElementById("menuBtn"),pn=d.getElementById("mnav");if(!btn||!pn)return;
+function set(o){pn.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false");btn.setAttribute("aria-label",o?"Close menu":"Open menu")}
+btn.addEventListener("click",function(e){e.stopPropagation();set(pn.hidden)});
+pn.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+d.getElementById("mAsk").addEventListener("click",function(){set(false);d.getElementById("askBtn").click()});
+d.getElementById("mCart").addEventListener("click",function(){set(false);d.getElementById("openCart").click()});
+d.addEventListener("click",function(e){if(!pn.hidden&&!e.target.closest("#mnav"))set(false)});
+d.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+addEventListener("resize",function(){if(innerWidth>860)set(false)});
+var c=d.getElementById("count"),m=d.getElementById("mcount");if(c&&m){new MutationObserver(function(){m.textContent=c.textContent}).observe(c,{childList:true,characterData:true,subtree:true});m.textContent=c.textContent}
+}catch(e){console&&console.warn("menu",e)}})();
 </script>
 
 </body>
